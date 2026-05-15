@@ -1,0 +1,115 @@
+.newsletter-bar {
+  background: linear-gradient(90deg, #2874f0 0%, #6366f1 100%);
+  color: white;
+  padding: 15px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+.newsletter-text {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.mail-icon {
+  font-size: 2rem;
+  opacity: 0.8;
+}
+
+.newsletter-text h3 {
+  color: white !important;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.newsletter-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+}
+
+.newsletter-form input {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  width: 250px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.newsletter-form button {
+  background: #fb641b;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.newsletter-form button:hover {
+  transform: scale(1.05);
+}
+
+.subscribed-msg {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sent-icon {
+  font-size: 1.5rem;
+  color: #4ade80;
+}
+
+.close-newsletter {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .newsletter-content {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}

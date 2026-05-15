@@ -1,0 +1,97 @@
+.threesixty-container {
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  background: radial-gradient(circle at center, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  perspective: 1000px;
+  user-select: none;
+}
+
+[data-theme="dark"] .threesixty-container {
+  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+}
+
+.threesixty-container.dragging {
+  cursor: grabbing;
+}
+
+.threesixty-viewport {
+  width: 70%;
+  height: 70%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.threesixty-rotator {
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.1s ease-out;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1));
+}
+
+.rotator-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.2) 45%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0.2) 55%, transparent 60%);
+  background-size: 200% 100%;
+  pointer-events: none;
+}
+
+.threesixty-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .threesixty-controls {
+  background: rgba(30, 41, 59, 0.8);
+  color: #94a3b8;
+}
+
+.threesixty-shadow {
+  position: absolute;
+  bottom: 60px;
+  width: 200px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+@media (max-width: 768px) {
+  .threesixty-container {
+    height: 300px;
+  }
+
+  .threesixty-viewport {
+    width: 200px;
+    height: 200px;
+  }
+}

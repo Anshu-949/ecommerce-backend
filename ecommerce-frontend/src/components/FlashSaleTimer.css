@@ -1,0 +1,61 @@
+.flash-timer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff1f2;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid #fecdd3;
+}
+
+[data-theme='dark'] .flash-timer {
+  background: #450a0a;
+  border-color: #7f1d1d;
+}
+
+.zap-icon {
+  color: #ef4444;
+  font-size: 1.2rem;
+  animation: pulse 1s infinite;
+}
+
+.timer-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #991b1b;
+  text-transform: uppercase;
+}
+
+[data-theme='dark'] .timer-label {
+  color: #fecdd3;
+}
+
+.time-blocks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-block {
+  background: #ef4444;
+  color: white;
+  min-width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-family: monospace;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.sep {
+  color: #ef4444;
+  font-weight: 800;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}

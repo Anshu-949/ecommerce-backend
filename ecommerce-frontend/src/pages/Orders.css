@@ -1,0 +1,204 @@
+.orders-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: left;
+}
+
+.orders-header {
+  margin-bottom: 40px;
+}
+
+.orders-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.orders-header p {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+/* Empty State */
+.empty-orders {
+  text-align: center;
+  padding: 80px 20px;
+  background: var(--social-bg);
+  border-radius: 24px;
+  border: 1px dashed var(--border);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  color: var(--text);
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+/* Order Cards */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.order-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  transition: transform 0.2s;
+}
+
+.order-card:hover {
+  border-color: var(--accent);
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+.order-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.order-id {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text-h);
+}
+
+.order-date {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.order-status-badge {
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 6px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Tracking Bar */
+.order-tracking {
+  margin-bottom: 30px;
+}
+
+.tracking-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 10px;
+  margin-bottom: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tracking-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 10px;
+  transition: width 1s ease-out;
+}
+
+.tracking-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.track-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.track-point.active {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.track-point svg {
+  font-size: 1.2rem;
+}
+
+/* Items */
+.order-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 25px;
+}
+
+.mini-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.mini-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.more-items {
+  font-size: 0.85rem;
+  color: var(--text);
+  align-self: center;
+}
+
+/* Footer */
+.order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-total span {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-right: 10px;
+}
+
+.order-total strong {
+  font-size: 1.2rem;
+  color: var(--text-h);
+}
+
+.order-details-btn {
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.order-details-btn:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}

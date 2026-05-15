@@ -1,0 +1,147 @@
+.brand-story-container {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: #000;
+  margin-bottom: 0;
+}
+
+.brand-story-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.brand-story-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6) contrast(1.1);
+}
+
+.gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.6) 100%);
+  z-index: 2;
+}
+
+.brand-story-content {
+  position: relative;
+  z-index: 3;
+  padding: 0 8%;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.brand-text-block {
+  max-width: 650px;
+}
+
+.story-tag {
+  color: #6366f1;
+  font-weight: 800;
+  letter-spacing: 4px;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.story-title {
+  color: white;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.story-title span {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.story-subtitle {
+  color: #cbd5e1;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.story-stats {
+  display: flex;
+  gap: 40px;
+}
+
+.story-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.stat-txt {
+  color: #94a3b8;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  z-index: 3;
+}
+
+.mouse {
+  width: 24px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  position: relative;
+}
+
+.wheel {
+  width: 4px;
+  height: 8px;
+  background: white;
+  border-radius: 2px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+  .brand-story-content {
+    padding: 0 5%;
+  }
+  .story-stats {
+    gap: 20px;
+  }
+}
