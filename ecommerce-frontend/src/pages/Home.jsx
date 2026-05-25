@@ -3,6 +3,7 @@ import { ShopContext } from "../context/ShopContext";
 import ProductCard from "../components/ProductCard";
 import SkeletonCard from "../components/SkeletonCard";
 import BrandStoryHero from "../components/BrandStoryHero";
+
 import { FiFilter, FiX, FiChevronDown } from "react-icons/fi";
 import "./Home.css";
 
@@ -33,8 +34,8 @@ const FlashCountdown = ({ endTime }) => {
   return <span className="countdown-timer">{timeLeft}</span>;
 };
 
-const Home = ({ searchQuery }) => {
-  const { products, categories, addToCart, trackedCategories } = useContext(ShopContext);
+const Home = () => {
+  const { products, categories, addToCart, trackedCategories, searchQuery, setSearchQuery } = useContext(ShopContext);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortBy, setSortBy] = useState("default");
   const [maxPrice, setMaxPrice] = useState(100000);
@@ -123,7 +124,7 @@ const Home = ({ searchQuery }) => {
 
   return (
     <main className="main-content home-layout">
-      <BrandStoryHero />
+        <BrandStoryHero />
       
       {/* Quick Nav Pills */}
       <section className="quick-nav-container">

@@ -3,7 +3,7 @@ import { FaTimes } from "react-icons/fa";
 import { ShopContext } from "../context/ShopContext";
 
 const WishlistPanel = () => {
-  const { wishlist, activePanel, closePanel, removeFromWishlist } = useContext(ShopContext);
+  const { wishlist, activePanel, closePanel, toggleWishlist } = useContext(ShopContext);
 
   if (activePanel !== "wishlist") return null;
 
@@ -28,7 +28,7 @@ const WishlistPanel = () => {
                   <h4>{item.name}</h4>
                   <p>₹{item.price}</p>
                 </div>
-                <button onClick={() => removeFromWishlist(item.id)}>
+                <button onClick={() => toggleWishlist(item)}>
                   Remove
                 </button>
               </div>

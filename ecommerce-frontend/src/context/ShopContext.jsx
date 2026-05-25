@@ -37,6 +37,16 @@ export const ShopProvider = ({ children }) => {
     const saved = localStorage.getItem("shopmart_currency");
     return saved ? JSON.parse(saved) : { code: "INR", symbol: "₹", rate: 1 };
   });
+  // New: search query for live search & filters
+  const [searchQuery, setSearchQuery] = useState('');
+  // New: helper to add loyalty points (coins)
+  const addPoints = (amount) => {
+    setUser(prev => ({
+      ...prev,
+      coins: (prev.coins || 0) + amount,
+    }));
+    addToast(`Earned ${amount} ShopMart Coins!`, 'success');
+  };
   const [compareList, setCompareList] = useState([]);
   const [isGiftMode, setIsGiftMode] = useState(false);
   const [quests, setQuests] = useState(() => {
@@ -399,7 +409,9 @@ export const ShopProvider = ({ children }) => {
         placeOrder,
         togglePanel,
         closePanel,
-        addToCart,
+        searchQuery,
+        setSearchQuery,
+        addPoints,
         updateQuantity,
         removeFromCart,
         toggleWishlist,
@@ -413,7 +425,8 @@ export const ShopProvider = ({ children }) => {
         userTier: getUserTier(),
         quests,
         updateQuestProgress,
-        claimQuestReward
+        claimQuestReward,
+        addToCart
       }}
     >
       {children}

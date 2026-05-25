@@ -1,0 +1,33 @@
+/* SearchBar styling */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-search, #f1f5f9);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  gap: 0.5rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.search-icon {
+  color: var(--icon-color, #555);
+  font-size: 1.2rem;
+}
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--text-color, #111);
+}
+/* Dark mode overrides */
+[data-theme="dark"] .search-bar {
+  background-color: var(--bg-search-dark, #2d3748);
+}
+[data-theme="dark"] .search-icon {
+  color: #ddd;
+}
+[data-theme="dark"] .search-input {
+  color: #eee;
+}

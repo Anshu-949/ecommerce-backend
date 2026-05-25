@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
 import { ShopProvider } from "./context/ShopContext";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -22,8 +23,8 @@ import Toast from "./components/Toast";
 import Newsletter from "./components/Newsletter";
 import AIChatbot from "./components/AIChatbot";
 import QuestCenter from "./components/QuestCenter";
-import { AnimatePresence } from "framer-motion";
-import "./App.css";
+import ThemeToggle from "./components/ThemeToggle";
+import LoyaltyPoints from "./components/LoyaltyPoints";
 
 function AppContent() {
   const location = useLocation();
@@ -32,6 +33,12 @@ function AppContent() {
 
   return (
     <div className="app">
+      {!isLoginPage && !isAdminPage && (
+        <div className="top-bar">
+          <ThemeToggle />
+          <LoyaltyPoints />
+        </div>
+      )}
       {!isLoginPage && !isAdminPage && <Navbar />}
 
       <AnimatePresence mode="wait">
