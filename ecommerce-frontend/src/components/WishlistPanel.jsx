@@ -5,7 +5,12 @@ import { ShopContext } from "../context/ShopContext";
 const WishlistPanel = () => {
   const { wishlist, activePanel, closePanel, toggleWishlist } = useContext(ShopContext);
 
-  if (activePanel !== "wishlist") return null;
+  console.log("WishlistPanel - activePanel:", activePanel, "wishlist length:", wishlist.length);
+
+  if (activePanel !== "wishlist") {
+    console.log("WishlistPanel: activePanel is", activePanel, "expected 'wishlist'");
+    return null;
+  }
 
   return (
     <>

@@ -59,6 +59,77 @@ export const ShopProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : initialQuests;
   });
 
+  // NEW: Product Reviews & Ratings
+  const [productReviews, setProductReviews] = useState(() => {
+    const saved = localStorage.getItem("shopmart_reviews");
+    return saved ? JSON.parse(saved) : {};
+  });
+
+  // NEW: Product Notifications/Alerts
+  const [productAlerts, setProductAlerts] = useState(() => {
+    const saved = localStorage.getItem("shopmart_alerts");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // NEW: Advanced Filters Preferences
+  const [filterPreferences, setFilterPreferences] = useState(() => {
+    const saved = localStorage.getItem("shopmart_filters");
+    return saved ? JSON.parse(saved) : {
+      priceRange: { min: 0, max: 100000 },
+      selectedBrands: [],
+      selectedRatings: [],
+      inStockOnly: false
+    };
+  });
+
+  // NEW: Wishlist Collections (multiple wishlists)
+  const [wishlistCollections, setWishlistCollections] = useState(() => {
+    const saved = localStorage.getItem("shopmart_wishlist_collections");
+    return saved ? JSON.parse(saved) : [
+      { id: "default", name: "My Wishlist", items: [] }
+    ];
+  });
+
+  // NEW: Saved Addresses
+  const [savedAddresses, setSavedAddresses] = useState(() => {
+    const saved = localStorage.getItem("shopmart_addresses");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // NEW: Payment Methods
+  const [paymentMethods, setPaymentMethods] = useState(() => {
+    const saved = localStorage.getItem("shopmart_payment_methods");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // NEW: Return Requests
+  const [returnRequests, setReturnRequests] = useState(() => {
+    const saved = localStorage.getItem("shopmart_returns");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // NEW: Order Tracking with detailed status
+  const [orderTracking, setOrderTracking] = useState(() => {
+    const saved = localStorage.getItem("shopmart_order_tracking");
+    return saved ? JSON.parse(saved) : {};
+  });
+
+  // NEW: Browse History for recommendations
+  const [browseHistory, setBrowseHistory] = useState(() => {
+    const saved = localStorage.getItem("shopmart_browse_history");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // NEW: Social Features (likes, shares)
+  const [socialFeatures, setSocialFeatures] = useState(() => {
+    const saved = localStorage.getItem("shopmart_social");
+    return saved ? JSON.parse(saved) : {
+      likedProducts: [],
+      sharedWishlists: [],
+      followedBrands: []
+    };
+  });
+
   const exchangeRates = {
     INR: { symbol: "₹", rate: 1 },
     USD: { symbol: "$", rate: 0.012 },
@@ -97,6 +168,47 @@ export const ShopProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem("shopmart_quests", JSON.stringify(quests));
   }, [quests]);
+
+  // Persistence effects for new features
+  useEffect(() => {
+    localStorage.setItem("shopmart_reviews", JSON.stringify(productReviews));
+  }, [productReviews]);
+
+  useEffect(() => {
+    localStorage.setItem("shopmart_alerts", JSON.stringify(productAlerts));
+  }, [productAlerts]);
+
+  useEffect(() => {
+    localStorage.setItem("shopmart_filters", JSON.stringify(filterPreferences));
+  }, [filterPreferences]);
+
+  useEffect(() => {
+    localStorage.setItem("shopmart_wishlist_collections", JSON.stringify(wishlistCollections));
+  }, [wishlistCollections]);
+
+  useEffect(() => {
+    localStorage.setItem("shopmart_addresses", JSON.stringify(savedAddresses));
+  }, [savedAddresses]);
+
+  useEffect(() => {
+    localStorage.setItem("shopmart_payment_methods", JSON.stringify(paymentMethods));
+  }, [paymentMethods]);
+
+  useEffect(() => {
+    localStorage.setItem("shopmart_returns", JSON.stringify(returnRequests));
+  }, [returnRequests]);
+
+  useEffect(() => {
+    localStorage.setItem("shopmart_order_tracking", JSON.stringify(orderTracking));
+  }, [orderTracking]);
+
+  useEffect(() => {
+    localStorage.setItem("shopmart_browse_history", JSON.stringify(browseHistory));
+  }, [browseHistory]);
+
+  useEffect(() => {
+    localStorage.setItem("shopmart_social", JSON.stringify(socialFeatures));
+  }, [socialFeatures]);
 
   const changeCurrency = (code) => {
     if (exchangeRates[code]) {
@@ -331,7 +443,12 @@ export const ShopProvider = ({ children }) => {
   };
 
   const togglePanel = (panel) => {
-    setActivePanel((current) => (current === panel ? "" : panel));
+    console.log("togglePanel called with:", panel, "current activePanel:", activePanel);
+    setActivePanel((current) => {
+      const newPanel = current === panel ? "" : panel;
+      console.log("togglePanel updating activePanel from", current, "to", newPanel);
+      return newPanel;
+    });
   };
 
   const closePanel = () => setActivePanel("");
@@ -382,6 +499,296 @@ export const ShopProvider = ({ children }) => {
     });
   };
 
+  // ============ NEW FUNCTIONS FOR NEW FEATURES ============
+
+  // Review & Rating Functions
+  const addProductReview = (productId, review) => {
+    const { rating, text, userName } = review;
+    setProductReviews(prev => ({
+      ...prev,
+      [productId]: [...(prev[productId] || []), { 
+        id: Date.now(), 
+        rating, 
+        text, 
+        userName: userName || user?.name || "Anonymous",
+        date: new Date().toLocaleDateString(),
+        helpful: 0,
+        verified: true
+      }]
+    }));
+    setProductList(prev => prev.map(p => {
+      if (p.id === productId) {
+        const allReviews = productReviews[productId] || [];
+        const totalRating = allReviews.reduce((sum, r) => sum + r.rating, 0) + rating;
+        const avgRating = totalRating / (allReviews.length + 1);
+        return { ...p, rating: avgRating, reviewCount: allReviews.length + 1 };
+      }
+      return p;
+    }));
+    addToast("Review submitted successfully!");
+  };
+
+  const getProductReviews = (productId) => {
+    return productReviews[productId] || [];
+  };
+
+  // Product Alerts/Notifications
+  const setProductAlert = (productId, alertType) => {
+    const product = productList.find(p => p.id === productId);
+    if (!product) return;
+    
+    const alert = {
+      id: Date.now(),
+      productId,
+      productName: product.name,
+      alertType, // "back-in-stock", "price-drop", "sale-start"
+      createdAt: new Date().toLocaleDateString(),
+      active: true
+    };
+    setProductAlerts(prev => [...prev, alert]);
+    addToast(`Alert set for ${product.name}!`);
+  };
+
+  const removeProductAlert = (alertId) => {
+    setProductAlerts(prev => prev.filter(a => a.id !== alertId));
+    addToast("Alert removed");
+  };
+
+  // Advanced Filtering
+  const updateFilterPreferences = (filters) => {
+    setFilterPreferences(prev => ({ ...prev, ...filters }));
+  };
+
+  const applyFilters = (products) => {
+    return products.filter(p => {
+      const price = p.salePrice || p.price;
+      if (price < filterPreferences.priceRange.min || price > filterPreferences.priceRange.max) return false;
+      if (filterPreferences.selectedBrands.length > 0 && !filterPreferences.selectedBrands.includes(p.brand)) return false;
+      if (filterPreferences.selectedRatings.length > 0 && !filterPreferences.selectedRatings.some(r => p.rating >= r)) return false;
+      if (filterPreferences.inStockOnly && p.stock <= 0) return false;
+      return true;
+    });
+  };
+
+  // Wishlist Collections (Multiple Wishlists)
+  const createWishlistCollection = (name) => {
+    const newCollection = {
+      id: `wl-${Date.now()}`,
+      name,
+      items: [],
+      createdAt: new Date().toLocaleDateString()
+    };
+    setWishlistCollections(prev => [...prev, newCollection]);
+    addToast(`Wishlist "${name}" created!`);
+    return newCollection.id;
+  };
+
+  const addToWishlistCollection = (collectionId, product) => {
+    setWishlistCollections(prev => prev.map(collection => {
+      if (collection.id === collectionId) {
+        const exists = collection.items.some(i => i.id === product.id);
+        if (!exists) {
+          return { ...collection, items: [...collection.items, product] };
+        }
+      }
+      return collection;
+    }));
+    addToast(`${product.name} added to collection!`);
+  };
+
+  const removeFromWishlistCollection = (collectionId, productId) => {
+    setWishlistCollections(prev => prev.map(collection => {
+      if (collection.id === collectionId) {
+        return { ...collection, items: collection.items.filter(i => i.id !== productId) };
+      }
+      return collection;
+    }));
+  };
+
+  const deleteWishlistCollection = (collectionId) => {
+    if (collectionId === "default") {
+      addToast("Cannot delete default wishlist", "error");
+      return;
+    }
+    setWishlistCollections(prev => prev.filter(c => c.id !== collectionId));
+    addToast("Wishlist deleted");
+  };
+
+  const shareWishlistCollection = (collectionId) => {
+    const collection = wishlistCollections.find(c => c.id === collectionId);
+    if (!collection) return null;
+    const shareLink = `${window.location.origin}?shared_wishlist=${btoa(JSON.stringify(collection))}`;
+    setSocialFeatures(prev => ({
+      ...prev,
+      sharedWishlists: [...prev.sharedWishlists, { id: collectionId, link: shareLink, sharedAt: new Date().toLocaleDateString() }]
+    }));
+    addToast("Wishlist link copied! Ready to share.");
+    return shareLink;
+  };
+
+  // Address Management
+  const addAddress = (address) => {
+    const newAddress = {
+      id: Date.now(),
+      ...address,
+      isDefault: savedAddresses.length === 0
+    };
+    setSavedAddresses(prev => [...prev, newAddress]);
+    addToast("Address added successfully!");
+    return newAddress.id;
+  };
+
+  const updateAddress = (addressId, address) => {
+    setSavedAddresses(prev => prev.map(a => a.id === addressId ? { ...a, ...address } : a));
+    addToast("Address updated!");
+  };
+
+  const deleteAddress = (addressId) => {
+    setSavedAddresses(prev => prev.filter(a => a.id !== addressId));
+    addToast("Address deleted");
+  };
+
+  const setDefaultAddress = (addressId) => {
+    setSavedAddresses(prev => prev.map(a => ({ ...a, isDefault: a.id === addressId })));
+  };
+
+  // Payment Methods
+  const addPaymentMethod = (method) => {
+    const newMethod = {
+      id: Date.now(),
+      ...method,
+      lastFour: method.cardNumber ? method.cardNumber.slice(-4) : "",
+      isDefault: paymentMethods.length === 0
+    };
+    setPaymentMethods(prev => [...prev, newMethod]);
+    addToast("Payment method added!");
+    return newMethod.id;
+  };
+
+  const removePaymentMethod = (methodId) => {
+    setPaymentMethods(prev => prev.filter(m => m.id !== methodId));
+    addToast("Payment method removed");
+  };
+
+  const setDefaultPaymentMethod = (methodId) => {
+    setPaymentMethods(prev => prev.map(m => ({ ...m, isDefault: m.id === methodId })));
+  };
+
+  // Return Request Management
+  const requestReturn = (orderId, items, reason) => {
+    const order = orders.find(o => o.id === orderId);
+    if (!order) return null;
+
+    const returnRequest = {
+      id: `RET-${Date.now()}`,
+      orderId,
+      items,
+      reason,
+      status: "pending", // pending, approved, rejected, refunded
+      requestedAt: new Date().toLocaleDateString(),
+      notes: ""
+    };
+    setReturnRequests(prev => [...prev, returnRequest]);
+    addToast("Return request submitted!");
+    return returnRequest.id;
+  };
+
+  const updateReturnStatus = (returnId, status, notes = "") => {
+    setReturnRequests(prev => prev.map(r => 
+      r.id === returnId ? { ...r, status, notes, updatedAt: new Date().toLocaleDateString() } : r
+    ));
+    addToast(`Return status updated to ${status}!`);
+  };
+
+  // Order Tracking with detailed status
+  const updateOrderStatus = (orderId, status, trackingInfo = {}) => {
+    setOrderTracking(prev => ({
+      ...prev,
+      [orderId]: {
+        status,
+        trackingId: trackingInfo.trackingId || "",
+        estimatedDelivery: trackingInfo.estimatedDelivery || "",
+        lastUpdate: new Date().toLocaleDateString(),
+        timeline: [...(prev[orderId]?.timeline || []), {
+          status,
+          timestamp: new Date().toLocaleTimeString(),
+          message: trackingInfo.message || ""
+        }]
+      }
+    }));
+  };
+
+  const getOrderTracking = (orderId) => {
+    return orderTracking[orderId] || {
+      status: "processing",
+      trackingId: "",
+      estimatedDelivery: "",
+      lastUpdate: "",
+      timeline: []
+    };
+  };
+
+  // Browse History for Recommendations
+  const addToBrowseHistory = (product) => {
+    setBrowseHistory(prev => {
+      const filtered = prev.filter(p => p.id !== product.id);
+      return [{ ...product, viewedAt: new Date().toISOString() }, ...filtered].slice(0, 50);
+    });
+  };
+
+  // Social Features
+  const toggleLikeProduct = (productId) => {
+    setSocialFeatures(prev => ({
+      ...prev,
+      likedProducts: prev.likedProducts.includes(productId)
+        ? prev.likedProducts.filter(id => id !== productId)
+        : [...prev.likedProducts, productId]
+    }));
+  };
+
+  const followBrand = (brandName) => {
+    setSocialFeatures(prev => ({
+      ...prev,
+      followedBrands: prev.followedBrands.includes(brandName)
+        ? prev.followedBrands.filter(b => b !== brandName)
+        : [...prev.followedBrands, brandName]
+    }));
+    addToast(`Following ${brandName}!`);
+  };
+
+  const shareProduct = (productId, platform) => {
+    const product = productList.find(p => p.id === productId);
+    if (!product) return;
+    
+    const shareUrl = `${window.location.origin}/product/${productId}`;
+    const shareText = `Check out ${product.name} on ShopMart: ${shareUrl}`;
+    
+    addToast(`${product.name} ready to share on ${platform}!`);
+    return { url: shareUrl, text: shareText };
+  };
+
+  // Frequently Bought Together (Product Recommendations)
+  const getFrequentlyBoughtTogether = (productId, limit = 3) => {
+    const product = productList.find(p => p.id === productId);
+    if (!product) return [];
+    
+    return productList
+      .filter(p => p.id !== productId && p.category === product.category)
+      .slice(0, limit);
+  };
+
+  // Enhanced Recommendations
+  const getEnhancedRecommendations = (limit = 6) => {
+    if (browseHistory.length > 0) {
+      const browsedCategories = [...new Set(browseHistory.map(p => p.category))];
+      return productList
+        .filter(p => browsedCategories.includes(p.category))
+        .filter(p => !wishlist.some(w => w.id === p.id))
+        .slice(0, limit);
+    }
+    return getRecommendations().slice(0, limit);
+  };
+
   return (
     <ShopContext.Provider
       value={{
@@ -426,7 +833,46 @@ export const ShopProvider = ({ children }) => {
         quests,
         updateQuestProgress,
         claimQuestReward,
-        addToCart
+        addToCart,
+        // NEW FUNCTIONS
+        addProductReview,
+        getProductReviews,
+        productReviews,
+        setProductAlert,
+        removeProductAlert,
+        productAlerts,
+        updateFilterPreferences,
+        applyFilters,
+        filterPreferences,
+        createWishlistCollection,
+        addToWishlistCollection,
+        removeFromWishlistCollection,
+        deleteWishlistCollection,
+        shareWishlistCollection,
+        wishlistCollections,
+        addAddress,
+        updateAddress,
+        deleteAddress,
+        setDefaultAddress,
+        savedAddresses,
+        addPaymentMethod,
+        removePaymentMethod,
+        setDefaultPaymentMethod,
+        paymentMethods,
+        requestReturn,
+        updateReturnStatus,
+        returnRequests,
+        updateOrderStatus,
+        getOrderTracking,
+        orderTracking,
+        addToBrowseHistory,
+        browseHistory,
+        toggleLikeProduct,
+        followBrand,
+        shareProduct,
+        socialFeatures,
+        getFrequentlyBoughtTogether,
+        getEnhancedRecommendations
       }}
     >
       {children}

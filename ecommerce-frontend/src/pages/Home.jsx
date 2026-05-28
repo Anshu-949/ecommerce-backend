@@ -3,6 +3,7 @@ import { ShopContext } from "../context/ShopContext";
 import ProductCard from "../components/ProductCard";
 import SkeletonCard from "../components/SkeletonCard";
 import BrandStoryHero from "../components/BrandStoryHero";
+import AdvancedFiltering from "../components/AdvancedFiltering";
 
 import { FiFilter, FiX, FiChevronDown } from "react-icons/fi";
 import "./Home.css";
@@ -218,6 +219,9 @@ const Home = () => {
                 {showFilters ? <FiX /> : <FiFilter />}
                 <span>Filters</span>
               </button>
+
+              {/* Advanced Filtering Component */}
+              <AdvancedFiltering />
               
               <div className="sort-wrapper">
                 <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="sort-select">

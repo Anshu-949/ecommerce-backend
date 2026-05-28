@@ -173,21 +173,30 @@ const Navbar = ({ onSearch }) => {
           <button className="icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle Dark Mode">
             {isDarkMode ? <FaSun /> : <FaMoon />}
           </button>
-          <button className="icon-btn" onClick={() => togglePanel("wishlist")}>
+          <Link to="/wishlist" className="icon-btn nav-link" onClick={() => { 
+            console.log("Wishlist button clicked, navigating to /wishlist and toggling panel");
+            togglePanel("wishlist"); 
+          }}>
             <FaHeart /> <span className="icon-label">Wishlist ({wishlist.length})</span>
-          </button>
-          <button className="icon-btn" onClick={() => togglePanel("cart")}>
+          </Link>
+          <Link to="/cart" className="icon-btn nav-link" onClick={() => { 
+            console.log("Cart button clicked, navigating to /cart and toggling panel");
+            togglePanel("cart"); 
+          }}>
             <FaShoppingCart /> <span className="icon-label">Cart ({cart.reduce((sum, item) => sum + item.quantity, 0)})</span>
-          </button>
+          </Link>
           {user ? (
             <div className="user-nav-block">
-              <button className="icon-btn" onClick={() => togglePanel("account")}>
+              <Link to="/account" className="icon-btn nav-link" onClick={() => { 
+                console.log("Account button clicked, navigating to /account and toggling panel");
+                togglePanel("account"); 
+              }}>
                 <FaUser /> <span className="icon-label">Account</span>
-              </button>
+              </Link>
               <span className={`tier-badge ${userTier.toLowerCase()}`}>{userTier}</span>
             </div>
           ) : (
-            <button className="icon-btn" onClick={() => navigate("/login")}>
+            <button className="icon-btn" onClick={() => { alert("Login clicked!"); navigate("/login"); }}>
               <FaUser /> <span className="icon-label">Login</span>
             </button>
           )}

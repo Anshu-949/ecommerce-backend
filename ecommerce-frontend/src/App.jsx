@@ -15,6 +15,9 @@ import ComparisonPage from "./pages/ComparisonPage";
 import CartPanel from "./components/CartPanel";
 import WishlistPanel from "./components/WishlistPanel";
 import AccountPanel from "./components/AccountPanel";
+import Cart from "./pages/Cart";
+import Wishlist from "./pages/Wishlist";
+import Account from "./pages/Account";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
 import ComparisonTray from "./components/ComparisonTray";
@@ -25,6 +28,11 @@ import AIChatbot from "./components/AIChatbot";
 import QuestCenter from "./components/QuestCenter";
 import ThemeToggle from "./components/ThemeToggle";
 import LoyaltyPoints from "./components/LoyaltyPoints";
+import ProductAlerts from "./pages/ProductAlerts";
+import WishlistCollections from "./pages/WishlistCollections";
+import OrderTracking from "./pages/OrderTracking";
+import ReturnsExchange from "./pages/ReturnsExchange";
+import AccountSettings from "./pages/AccountSettings";
 
 function AppContent() {
   const location = useLocation();
@@ -52,6 +60,14 @@ function AppContent() {
           <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
           <Route path="/order-confirmation" element={<ProtectedRoute><OrderConfirmation /></ProtectedRoute>} />
           <Route path="/compare" element={<ProtectedRoute><ComparisonPage /></ProtectedRoute>} />
+          <Route path="/product-alerts" element={<ProtectedRoute><ProductAlerts /></ProtectedRoute>} />
+          <Route path="/wishlist-collections" element={<ProtectedRoute><WishlistCollections /></ProtectedRoute>} />
+          <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
+          <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+          <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />
+          <Route path="/order-tracking" element={<ProtectedRoute><OrderTracking /></ProtectedRoute>} />
+          <Route path="/returns-exchange" element={<ProtectedRoute><ReturnsExchange /></ProtectedRoute>} />
+          <Route path="/account-settings" element={<ProtectedRoute><AccountSettings /></ProtectedRoute>} />
           <Route 
             path="/admin/dashboard" 
             element={

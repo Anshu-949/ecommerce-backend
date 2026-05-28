@@ -9,7 +9,12 @@ const CartPanel = () => {
   const [discount, setDiscount] = useState(0);
   const navigate = useNavigate();
 
-  if (activePanel !== "cart") return null;
+  console.log("CartPanel - activePanel:", activePanel, "cart length:", cart.length);
+
+  if (activePanel !== "cart") {
+    console.log("CartPanel: activePanel is", activePanel, "expected 'cart'");
+    return null;
+  }
 
   const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   const tax = subtotal * 0.05; // 5% tax

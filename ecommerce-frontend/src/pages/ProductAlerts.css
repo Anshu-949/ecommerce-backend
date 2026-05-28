@@ -1,0 +1,161 @@
+.product-alerts-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.alerts-header {
+  text-align: center;
+  color: white;
+  margin-bottom: 3rem;
+}
+
+.alerts-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.alerts-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.no-alerts {
+  text-align: center;
+  padding: 3rem;
+  background: white;
+  border-radius: 12px;
+  color: #666;
+  margin: 2rem 0;
+}
+
+.no-alerts svg {
+  color: #ddd;
+  margin-bottom: 1rem;
+}
+
+.no-alerts h2 {
+  margin: 1rem 0;
+  color: #333;
+}
+
+.alerts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.alert-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.alert-badge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.alert-back-in-stock .alert-badge {
+  background: #d4edda;
+  color: #155724;
+}
+
+.alert-price-drop .alert-badge {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.alert-sale-start .alert-badge {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.alert-card h3 {
+  margin: 0.5rem 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.alert-date {
+  font-size: 0.85rem;
+  color: #999;
+  margin: 0.5rem 0;
+}
+
+.alert-status {
+  font-size: 0.9rem;
+  color: #667eea;
+  font-weight: 500;
+  margin: 0.5rem 0;
+}
+
+.remove-alert-btn {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: #ff6b6b;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.remove-alert-btn:hover {
+  background: #ff5252;
+}
+
+.alerts-info {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-top: 2rem;
+}
+
+.alerts-info h2 {
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+.alerts-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.alerts-info li {
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+  color: #666;
+}
+
+.alerts-info li:last-child {
+  border-bottom: none;
+}
+
+.alerts-info strong {
+  color: #667eea;
+}

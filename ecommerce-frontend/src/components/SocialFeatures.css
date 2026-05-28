@@ -1,0 +1,107 @@
+.social-features {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 1.5rem 0;
+}
+
+.social-header {
+  margin-bottom: 1rem;
+}
+
+.social-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.like-btn,
+.follow-brand-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #667eea;
+  background: transparent;
+  color: #667eea;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.like-btn:hover,
+.follow-brand-btn:hover {
+  background: #667eea;
+  color: white;
+}
+
+.like-btn.liked {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+  color: white;
+}
+
+.like-btn.liked:hover {
+  background: #ff5252;
+  border-color: #ff5252;
+}
+
+.follow-brand-btn.followed {
+  background: #28a745;
+  border-color: #28a745;
+  color: white;
+}
+
+.follow-brand-btn.followed:hover {
+  background: #218838;
+  border-color: #218838;
+}
+
+.share-section {
+  margin-bottom: 1rem;
+}
+
+.share-section label {
+  display: block;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.share-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(45px, 1fr));
+  gap: 0.75rem;
+}
+
+.share-btn {
+  width: 45px;
+  height: 45px;
+  border: 2px solid;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.share-btn:hover {
+  transform: translateY(-2px);
+  background: currentColor;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .share-buttons {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
